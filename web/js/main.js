@@ -824,5 +824,6 @@ window.RBLXstartNetworkGame = async function (payload) {
   if (!payload || !payload.session) return;
   await joinPlace(payload.session.place, null, payload);
 };
+window.RBLXofflineStudio={hasCharacter:()=>!!(character&&character.rigReady),applyPose:(joint,radians)=>{if(!character||!character.joints[joint])return false;character.joints[joint].rotation.z=radians;return true;}};
 window.__leaveGame=()=>{ location.reload(); };
 })();
